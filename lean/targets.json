@@ -24,6 +24,30 @@
           "value": "该猜想询问，在任意合法的在线出价序列下，每条边三次获报价的机会是否足以使相邻顶点的关联边权和互异。"
         }
       },
+      "review": {
+        "boundary_cases": "The noIsolatedEdges predicate excludes exactly an edge component isomorphic to K_2 while permitting isolated vertices. Painter may accept the empty subset, and the recursive target permits an already complete and separating position to finish before the round bound.",
+        "correspondence": {
+          "conclusion": "The source asks for a Painter strategy that survives every legal offer sequence and ends with distinct incident-edge sums at every adjacent pair. The target expresses this as winningWithin through the initial total offer budget.",
+          "correspondence": "Definition 23 quantifies every nonempty set of unweighted edges and every available value before the responding subset. It also specifies permanent assignment, offer removal, the remaining counter update and the terminal inequality. The decoded English and Chinese fields and the frozen Lean definitions preserve these conditions.",
+          "definitions": "The graph condition is no isolated edge, the value domain is an arbitrary field with an infinite subset, a position has unweighted edges and remaining offer counters, and a legal round marks a nonempty unweighted set before Painter chooses an accepted subset.",
+          "hypotheses": "The Lean target quantifies finite graphs on Fin n, excludes isolated K_2 components through noIsolatedEdges, quantifies every Field F and infinite Set F A, and starts every edge at none with three offers.",
+          "reviewer": "site-review-Ee7v0W-Fgvv4lT18js9czCkZ9OzmrWV4WhglJmlKk-U",
+          "scope": "Conjecture 25 fixes three offers per edge. Conjecture 29 asks about a constant budget and has a separate record. Keusch settles the ordinary static conjecture, Theorem 18 concerns hypergraph vertex paintability, and the pinned TrureTuring declaration settles the distinct Conjectures 4 and 28.",
+          "source_statement": "The source is arXiv:2501.00157v2, Section 4, Conjecture 25 and Definition 24 on printed and PDF page 18. Definition 23 spans pages 17 and 18. Section 5 restates Conjecture 25 on page 19."
+        },
+        "dependencies": "The target uses Mathlib for finite simple graphs, field arithmetic, finite sums and cardinality. The round bound follows by summing the counters on unweighted edges. An accepted edge removes its previously positive counter and each unaccepted marked edge spends one offer.",
+        "domains": "Finite simple graphs are represented on Fin n, edge positions are the finite subtype G.edgeSet, and incident sums use the field operations with zero for an unweighted edge. The source's arbitrary field and infinite value-set quantifiers are retained.",
+        "evidence": {
+          "audit_sha256": "65e80b3a984b8c1b7c8bdd5eca5ce8e23669ca97c2471379fef7e68fed58770a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b56fb04764ae8bc07ad16fc55a727a5b0b0dcd8fb8460b3cebe71ea89f27dc4c"
+        },
+        "nonvacuity": "The initial infinite value set stays infinite after finitely many singleton deletions. In an incomplete safe position a singleton unweighted edge gives a legal marked set, and the nonempty current set supplies a value.",
+        "preparer": "site-publication-d346472e2f7845a762f1974d88d12122218376a4",
+        "reviewer": "site-review-Ee7v0W-Fgvv4lT18js9czCkZ9OzmrWV4WhglJmlKk-U",
+        "source_sha256": "57f36fa0e95d44e5f19d7e25e09e989a190c467516f10c06ce609412105dcc20",
+        "target_digest": "52a35a3782d0c57035fa65271b759e62a4bdfac7c818bdca2d7dac5c605f35fa"
+      },
       "source": {
         "authors": [
           "Marcin Anholcer",
@@ -42,7 +66,7 @@
         "revision": "d346472e2f7845a762f1974d88d12122218376a4",
         "sha256": "57f36fa0e95d44e5f19d7e25e09e989a190c467516f10c06ce609412105dcc20"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "52a35a3782d0c57035fa65271b759e62a4bdfac7c818bdca2d7dac5c605f35fa"
     }
   }
