@@ -9,5 +9,41 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-022708-F4A5-ThePlayable123ConjectureAnholcerEtAlConjecture25",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite simple graph without isolated edges, let $\\mathbb F$ be any field, and let $A\\subseteq\\mathbb F$ be any infinite set. Initially all edges are unweighted, and each edge $e\\in E$ has an offer budget $f(e)=3$.\n\nIn each round, Lister chooses a nonempty set $X$ of currently unweighted edges and an available value $a\\in A$. After seeing both choices, Painter chooses any subset $X'\\subseteq X$, possibly empty, and permanently assigns the offered value to every edge in $X'$. The available set becomes $A\\setminus\\{a\\}$. For an edge $e$ that remains unweighted, its new budget is $f(e)-1$ if $e\\in X\\setminus X'$ and $f(e)$ otherwise.\n\nPainter loses if any still-unweighted edge has $f(e)=0$. When every edge has a weight and $w:E\\to\\mathbb F$ is the resulting weighting, Painter wins exactly when every edge $uv\\in E$ satisfies\n$$\n\\sum_{\\substack{e\\in E\\\\u\\in e}} w(e) \\ne \\sum_{\\substack{e\\in E\\\\v\\in e}} w(e).\n$$\nIs Painter guaranteed a winning strategy for every such $G$, $\\mathbb F$, and $A$? This is $f$-unbalanceability for the stated initial budget.\n\nKeusch proved the ordinary 1-2-3 conjecture for weights in $\\{1,2,3\\}$. Theorem 18 of the source paper concerns vertex paintability of hypergraphs. The fixed fully unbalanced example from TrureTuring uses three copies of one three-vertex hyperedge over $\\mathbb F_3$, with polynomial $p=(x_0+x_1-x_2)^3$, edge density $1$, and Alon–Tarsi number $4$. This example refutes the two hypergraph polynomial bounds in Conjectures 4 and 28.",
+          "title": "The playable 1-2-3 Conjecture (Anholcer et al., Conjecture 25)",
+          "value": "The conjecture asks whether three online offers per edge suffice to distinguish adjacent vertices by their incident-weight sums against every sequence of legal offers."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是无孤立边的有限简单图，$\\mathbb F$ 是任意域，$A\\subseteq\\mathbb F$ 是任意无限子集。起初所有边均未赋权，每条边 $e\\in E$ 的剩余报价次数为 $f(e)=3$。\n\n每轮由出价方 Lister 选择一个由当前未赋权的边组成的非空集合 $X$，以及一个可用值 $a\\in A$。赋权方 Painter 看见这两项选择后，选取任意子集 $X'\\subseteq X$（允许为空），并将 $X'$ 中每条边的权值永久设为本轮提供的值。可用集合更新为 $A\\setminus\\{a\\}$。对仍未赋权的边 $e$，新的剩余报价次数为 $f(e)-1$（若 $e\\in X\\setminus X'$），否则为 $f(e)$。\n\n若存在仍未赋权的边且 $f(e)=0$，Painter 判负。当所有边均已赋权，记所得赋权为 $w:E\\to\\mathbb F$。Painter 获胜当且仅当每条边 $uv\\in E$ 均满足\n$$\n\\sum_{\\substack{e\\in E\\\\u\\in e}} w(e) \\ne \\sum_{\\substack{e\\in E\\\\v\\in e}} w(e).\n$$\n对每个这样的 $G$、$\\mathbb F$ 和 $A$，Painter 是否都有必胜策略？这就是给定初始报价次数下的 $f$-不平衡性。\n\nKeusch 证明了权值取自 $\\{1,2,3\\}$ 的普通 1-2-3 猜想。原论文的定理 18 讨论超图的顶点可涂性。TrureTuring 的完全不平衡固定反例在 $\\mathbb F_3$ 上取同一条三顶点超边的三个副本，其多项式为 $p=(x_0+x_1-x_2)^3$，边密度为 $1$，Alon–Tarsi 数为 $4$。该例否定猜想 4 和猜想 28 中的两条超图多项式界。",
+          "title": "可玩型 1-2-3 猜想（Anholcer 等，猜想 25）",
+          "value": "该猜想询问，在任意合法的在线出价序列下，每条边三次获报价的机会是否足以使相邻顶点的关联边权和互异。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcin Anholcer",
+          "Bartłomiej Bosek",
+          "Grzegorz Gutowski",
+          "Michał Lasoń",
+          "Jakub Przybyło",
+          "Oriol Serra",
+          "Michał Tuczyński",
+          "Lluís Vena",
+          "Mariusz Zając"
+        ],
+        "locator": "arXiv:2501.00157v2, §4 (Applications), Conjecture 25, printed and PDF p. 18. Definition 23 begins on p. 17 and continues on p. 18, followed by Definition 24. The conjecture is restated in §5, printed and PDF p. 19.",
+        "path": "README.md",
+        "prior_credit": "The nine paper authors pose the playable conjecture. Ralph Keusch proved the ordinary 1-2-3 conjecture. The fixed TrureTuring declaration result refutes the separate hypergraph polynomial bounds in Conjectures 4 and 28.",
+        "revision": "d346472e2f7845a762f1974d88d12122218376a4",
+        "sha256": "57f36fa0e95d44e5f19d7e25e09e989a190c467516f10c06ce609412105dcc20"
+      },
+      "state": "preparing",
+      "target_digest": "52a35a3782d0c57035fa65271b759e62a4bdfac7c818bdca2d7dac5c605f35fa"
+    }
+  }
 }
