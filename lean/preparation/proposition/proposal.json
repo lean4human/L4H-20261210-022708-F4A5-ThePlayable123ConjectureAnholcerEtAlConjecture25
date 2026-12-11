@@ -1,0 +1,161 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple graph without isolated edges, let $\\mathbb F$ be any field, and let $A\\subseteq\\mathbb F$ be any infinite set.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)), Playable123.noIsolatedEdges G →\n    ∀ (F : Type u) [Field F] (A : Set F), A.Infinite →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Initially all edges are unweighted, and each edge $e\\in E$ has an offer budget $f(e)=3$.",
+      "id": "initial-budget",
+      "lean_fragment": "Playable123.winningWithin G (3 * Nat.card G.edgeSet)\n        { weight := fun _ => none, offersLeft := fun _ => 3, available := A }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each round, Lister chooses a nonempty set $X$ of currently unweighted edges and an available value $a\\in A$.",
+      "id": "lister-round",
+      "lean_fragment": "∀ marked : Set G.edgeSet, marked.Nonempty →\n              marked ⊆ {e | p.weight e = none} →\n              ∀ a ∈ p.available,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "After seeing both choices, Painter chooses any subset $X'\\subseteq X$, possibly empty, and permanently assigns the offered value to every edge in $X'$.",
+      "id": "painter-response",
+      "lean_fragment": "∃ accepted : Set G.edgeSet, accepted ⊆ marked ∧\n                  Playable123.winningWithin G rounds (Playable123.reply p marked accepted a)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an edge $e$ that remains unweighted, its new budget is $f(e)-1$ if $e\\in X\\setminus X'$ and $f(e)$ otherwise.",
+      "id": "counter-update",
+      "lean_fragment": "offersLeft := fun e => if e ∈ marked \\ accepted then p.offersLeft e - 1 else p.offersLeft e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Painter loses if any still-unweighted edge has $f(e)=0$.",
+      "id": "loss-condition",
+      "lean_fragment": "def Playable123.safe {E : Type v} {F : Type u} (p : Playable123.Position E F) : Prop :=\n  p.available.Nonempty ∧ ∀ e, p.weight e = none → 0 < p.offersLeft e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When every edge has a weight and $w:E\\to\\mathbb F$ is the resulting weighting, Painter wins exactly when every edge $uv\\in E$ satisfies\n$$\n\\sum_{\\substack{e\\in E\\\\u\\in e}} w(e) \\ne \\sum_{\\substack{e\\in E\\\\v\\in e}} w(e).\n$$",
+      "id": "winning-condition",
+      "lean_fragment": "def Playable123.separatesNeighbors {n : ℕ} {F : Type u} [Field F]\n    (G : SimpleGraph (Fin n)) (weight : G.edgeSet → Option F) : Prop :=\n  ∀ u v, G.Adj u v →\n    Playable123.incidentSum G weight u ≠ Playable123.incidentSum G weight v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is Painter guaranteed a winning strategy for every such $G$, $\\mathbb F$, and $A$? This is $f$-unbalanceability for the stated initial budget.",
+      "id": "conjecture-quantifier",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), Playable123.noIsolatedEdges G →\n    ∀ (F : Type u) [Field F] (A : Set F), A.Infinite →\n      Playable123.winningWithin G (3 * Nat.card G.edgeSet)\n        { weight := fun _ => none, offersLeft := fun _ => 3, available := A }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An isolated edge is a connected component isomorphic to $K_2$. Isolated vertices are allowed.",
+      "id": "isolated-edge",
+      "lean_fragment": "def Playable123.noIsolatedEdges {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ u v, G.Adj u v →\n    (∃ x, G.Adj u x ∧ x ≠ v) ∨ (∃ x, G.Adj v x ∧ x ≠ u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Definition 23 requires a nonempty set of available values in every position. The initially infinite set stays infinite after any finite number of rounds.",
+      "id": "available-nonempty",
+      "lean_fragment": "def Playable123.safe {E : Type v} {F : Type u} (p : Playable123.Position E F) : Prop :=\n  p.available.Nonempty ∧ ∀ e, p.weight e = none → 0 < p.offersLeft e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The available set becomes $A\\setminus\\{a\\}$.",
+      "id": "available-update",
+      "lean_fragment": "{ weight := fun e => if e ∈ accepted then some a else p.weight e\n      offersLeft := fun e => if e ∈ marked \\ accepted then p.offersLeft e - 1 else p.offersLeft e\n      available := p.available \\ {a} }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "After seeing both choices, Painter chooses any subset $X'\\subseteq X$, possibly empty, and permanently assigns the offered value to every edge in $X'$.",
+      "id": "weight-update",
+      "lean_fragment": "{ weight := fun e => if e ∈ accepted then some a else p.weight e\n      offersLeft := fun e => if e ∈ marked \\ accepted then p.offersLeft e - 1 else p.offersLeft e\n      available := p.available \\ {a} }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{\\substack{e\\in E\\\\u\\in e}} w(e) \\ne \\sum_{\\substack{e\\in E\\\\v\\in e}} w(e).\n$$",
+      "id": "incident-sums",
+      "lean_fragment": "noncomputable def Playable123.incidentSum {n : ℕ} {F : Type u} [Field F]\n    (G : SimpleGraph (Fin n)) (weight : G.edgeSet → Option F) (v : Fin n) : F := by\n  classical\n  letI : Fintype G.edgeSet := Fintype.ofFinite _\n  exact ∑ e : G.edgeSet, if v ∈ e.val then (weight e).getD 0 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When every edge has a weight and $w:E\\to\\mathbb F$ is the resulting weighting, Painter wins exactly when every edge $uv\\in E$ satisfies\n$$\n\\sum_{\\substack{e\\in E\\\\u\\in e}} w(e) \\ne \\sum_{\\substack{e\\in E\\\\v\\in e}} w(e).\n$$",
+      "id": "complete-position",
+      "lean_fragment": "| 0, p =>\n      Playable123.safe p ∧ Playable123.complete p ∧ Playable123.separatesNeighbors G p.weight\n  | rounds + 1, p =>\n      Playable123.safe p ∧\n        ((Playable123.complete p ∧ Playable123.separatesNeighbors G p.weight) ∨\n          (¬ Playable123.complete p ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d346472e2f7845a762f1974d88d12122218376a4",
+  "reading": {
+    "en": {
+      "contribution": "The registered statement records Lister's nonempty marked set and available value, Painter's response subset after seeing both choices, permanent edge weights, offer-counter updates, the loss condition, and the final incident-sum inequality. The Lean target packages the same finite game into winningWithin with the initial total budget 3 * Nat.card G.edgeSet.",
+      "credit": "The conjecture is attributed to Marcin Anholcer, Bartłomiej Bosek, Grzegorz Gutowski, Michał Lasoń, Jakub Przybyło, Oriol Serra, Michał Tuczyński, Lluís Vena, and Mariusz Zając. Keusch is credited only for the ordinary static 1-2-3 conjecture, while the pinned TrureTuring result is credited only for the separate hypergraph polynomial bounds in Conjectures 4 and 28.",
+      "motivation": "The paper's Section 4 asks whether the playable edge-weighting game gives Painter a winning strategy on every finite simple graph without isolated edges, over every field and infinite value set, with three offers per edge. The request preserves that online-game scope and points to Conjecture 25 with Definitions 23–24 on printed and PDF page 18.",
+      "statement": "Let $G=(V,E)$ be a finite simple graph without isolated edges, let $\\mathbb F$ be any field, and let $A\\subseteq\\mathbb F$ be any infinite set. Initially all edges are unweighted, and each edge $e\\in E$ has an offer budget $f(e)=3$.\n\nIn each round, Lister chooses a nonempty set $X$ of currently unweighted edges and an available value $a\\in A$. After seeing both choices, Painter chooses any subset $X'\\subseteq X$, possibly empty, and permanently assigns the offered value to every edge in $X'$. The available set becomes $A\\setminus\\{a\\}$. For an edge $e$ that remains unweighted, its new budget is $f(e)-1$ if $e\\in X\\setminus X'$ and $f(e)$ otherwise.\n\nPainter loses if any still-unweighted edge has $f(e)=0$. When every edge has a weight and $w:E\\to\\mathbb F$ is the resulting weighting, Painter wins exactly when every edge $uv\\in E$ satisfies\n$$\n\\sum_{\\substack{e\\in E\\\\u\\in e}} w(e) \\ne \\sum_{\\substack{e\\in E\\\\v\\in e}} w(e).\n$$\nIs Painter guaranteed a winning strategy for every such $G$, $\\mathbb F$, and $A$? This is $f$-unbalanceability for the stated initial budget.\n\nKeusch proved the ordinary 1-2-3 conjecture for weights in $\\{1,2,3\\}$. Theorem 18 of the source paper concerns vertex paintability of hypergraphs. The fixed fully unbalanced example from TrureTuring uses three copies of one three-vertex hyperedge over $\\mathbb F_3$, with polynomial $p=(x_0+x_1-x_2)^3$, edge density $1$, and Alon–Tarsi number $4$. This example refutes the two hypergraph polynomial bounds in Conjectures 4 and 28.",
+      "title": "The playable 1-2-3 Conjecture (Anholcer et al., Conjecture 25)"
+    },
+    "zh": {
+      "contribution": "登记题面逐项写出 Lister 选择非空标记边集和可用值、Painter 观察二者后选择子集、永久赋权、报价次数更新、判负条件以及最终关联边权和不等式。Lean 目标用 winningWithin 和初始总预算 3 * Nat.card G.edgeSet 表示同一有限游戏。",
+      "credit": "猜想归于 Marcin Anholcer、Bartłomiej Bosek、Grzegorz Gutowski、Michał Lasoń、Jakub Przybyło、Oriol Serra、Michał Tuczyński、Lluís Vena 和 Mariusz Zając。Keusch 只归于普通静态 1-2-3 猜想，固定 TrureTuring 结果只归于猜想 4 和 28 的独立超图多项式界。",
+      "motivation": "论文第 4 节询问可玩边赋权游戏是否在所有无孤立边的有限简单图、任意域和无限值集上都让 Painter 获胜，每条边有三次报价机会。提交内容保留了定义 23–24 与猜想 25 的在线游戏范围，定位为印刷及 PDF 第 18 页。",
+      "statement": "设 $G=(V,E)$ 是无孤立边的有限简单图，$\\mathbb F$ 是任意域，$A\\subseteq\\mathbb F$ 是任意无限子集。起初所有边均未赋权，每条边 $e\\in E$ 的剩余报价次数为 $f(e)=3$。\n\n每轮由出价方 Lister 选择一个由当前未赋权的边组成的非空集合 $X$，以及一个可用值 $a\\in A$。赋权方 Painter 看见这两项选择后，选取任意子集 $X'\\subseteq X$（允许为空），并将 $X'$ 中每条边的权值永久设为本轮提供的值。可用集合更新为 $A\\setminus\\{a\\}$。对仍未赋权的边 $e$，新的剩余报价次数为 $f(e)-1$（若 $e\\in X\\setminus X'$），否则为 $f(e)$。\n\n若存在仍未赋权的边且 $f(e)=0$，Painter 判负。当所有边均已赋权，记所得赋权为 $w:E\\to\\mathbb F$。Painter 获胜当且仅当每条边 $uv\\in E$ 均满足\n$$\n\\sum_{\\substack{e\\in E\\\\u\\in e}} w(e) \\ne \\sum_{\\substack{e\\in E\\\\v\\in e}} w(e).\n$$\n对每个这样的 $G$、$\\mathbb F$ 和 $A$，Painter 是否都有必胜策略？这就是给定初始报价次数下的 $f$-不平衡性。\n\nKeusch 证明了权值取自 $\\{1,2,3\\}$ 的普通 1-2-3 猜想。原论文的定理 18 讨论超图的顶点可涂性。TrureTuring 的完全不平衡固定反例在 $\\mathbb F_3$ 上取同一条三顶点超边的三个副本，其多项式为 $p=(x_0+x_1-x_2)^3$，边密度为 $1$，Alon–Tarsi 数为 $4$。该例否定猜想 4 和猜想 28 中的两条超图多项式界。",
+      "title": "可玩型 1-2-3 猜想（Anholcer 等，猜想 25）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-022708-F4A5-ThePlayable123ConjectureAnholcerEtAlConjecture25",
+  "review_scope": {
+    "boundary_cases": "The noIsolatedEdges predicate excludes exactly an edge component isomorphic to K_2 while permitting isolated vertices. Painter may accept the empty subset, and the recursive target permits an already complete and separating position to finish before the round bound.",
+    "correspondence": {
+      "conclusion": "The source asks for a Painter strategy that survives every legal offer sequence and ends with distinct incident-edge sums at every adjacent pair. The target expresses this as winningWithin through the initial total offer budget.",
+      "correspondence": "Definition 23 quantifies every nonempty set of unweighted edges and every available value before the responding subset. It also specifies permanent assignment, offer removal, the remaining counter update and the terminal inequality. The decoded English and Chinese fields and the frozen Lean definitions preserve these conditions.",
+      "definitions": "The graph condition is no isolated edge, the value domain is an arbitrary field with an infinite subset, a position has unweighted edges and remaining offer counters, and a legal round marks a nonempty unweighted set before Painter chooses an accepted subset.",
+      "hypotheses": "The Lean target quantifies finite graphs on Fin n, excludes isolated K_2 components through noIsolatedEdges, quantifies every Field F and infinite Set F A, and starts every edge at none with three offers.",
+      "reviewer": "site-review-Ee7v0W-Fgvv4lT18js9czCkZ9OzmrWV4WhglJmlKk-U",
+      "scope": "Conjecture 25 fixes three offers per edge. Conjecture 29 asks about a constant budget and has a separate record. Keusch settles the ordinary static conjecture, Theorem 18 concerns hypergraph vertex paintability, and the pinned TrureTuring declaration settles the distinct Conjectures 4 and 28.",
+      "source_statement": "The source is arXiv:2501.00157v2, Section 4, Conjecture 25 and Definition 24 on printed and PDF page 18. Definition 23 spans pages 17 and 18. Section 5 restates Conjecture 25 on page 19."
+    },
+    "dependencies": "The target uses Mathlib for finite simple graphs, field arithmetic, finite sums and cardinality. The round bound follows by summing the counters on unweighted edges. An accepted edge removes its previously positive counter and each unaccepted marked edge spends one offer.",
+    "domains": "Finite simple graphs are represented on Fin n, edge positions are the finite subtype G.edgeSet, and incident sums use the field operations with zero for an unweighted edge. The source's arbitrary field and infinite value-set quantifiers are retained.",
+    "nonvacuity": "The initial infinite value set stays infinite after finitely many singleton deletions. In an incomplete safe position a singleton unweighted edge gives a legal marked set, and the nonempty current set supplies a value.",
+    "preparer": "site-publication-d346472e2f7845a762f1974d88d12122218376a4",
+    "reviewer": "site-review-Ee7v0W-Fgvv4lT18js9czCkZ9OzmrWV4WhglJmlKk-U",
+    "source_sha256": "57f36fa0e95d44e5f19d7e25e09e989a190c467516f10c06ce609412105dcc20",
+    "target_digest": "52a35a3782d0c57035fa65271b759e62a4bdfac7c818bdca2d7dac5c605f35fa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcin Anholcer",
+      "Bartłomiej Bosek",
+      "Grzegorz Gutowski",
+      "Michał Lasoń",
+      "Jakub Przybyło",
+      "Oriol Serra",
+      "Michał Tuczyński",
+      "Lluís Vena",
+      "Mariusz Zając"
+    ],
+    "locator": "arXiv:2501.00157v2, §4 (Applications), Conjecture 25, printed and PDF p. 18. Definition 23 begins on p. 17 and continues on p. 18, followed by Definition 24. The conjecture is restated in §5, printed and PDF p. 19.",
+    "path": "README.md",
+    "prior_credit": "The nine paper authors pose the playable conjecture. Ralph Keusch proved the ordinary 1-2-3 conjecture. The fixed TrureTuring declaration result refutes the separate hypergraph polynomial bounds in Conjectures 4 and 28.",
+    "revision": "d346472e2f7845a762f1974d88d12122218376a4",
+    "sha256": "57f36fa0e95d44e5f19d7e25e09e989a190c467516f10c06ce609412105dcc20"
+  },
+  "source_digest": "57f36fa0e95d44e5f19d7e25e09e989a190c467516f10c06ce609412105dcc20",
+  "sources": {
+    "README.md": {
+      "sha256": "57f36fa0e95d44e5f19d7e25e09e989a190c467516f10c06ce609412105dcc20"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nuniverse u v\n\n/-- An isolated edge is an edge whose two endpoints have no other neighbors. -/\ndef Playable123.noIsolatedEdges {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ u v, G.Adj u v →\n    (∃ x, G.Adj u x ∧ x ≠ v) ∨ (∃ x, G.Adj v x ∧ x ≠ u)\n\n/-- None denotes an unweighted edge. Only unweighted edges use the offer counters. -/\nstructure Playable123.Position (E : Type v) (F : Type u) where\n  weight : E → Option F\n  offersLeft : E → ℕ\n  available : Set F\n\ndef Playable123.safe {E : Type v} {F : Type u} (p : Playable123.Position E F) : Prop :=\n  p.available.Nonempty ∧ ∀ e, p.weight e = none → 0 < p.offersLeft e\n\ndef Playable123.complete {E : Type v} {F : Type u} (p : Playable123.Position E F) : Prop :=\n  ∀ e, p.weight e ≠ none\n\nnoncomputable def Playable123.incidentSum {n : ℕ} {F : Type u} [Field F]\n    (G : SimpleGraph (Fin n)) (weight : G.edgeSet → Option F) (v : Fin n) : F := by\n  classical\n  letI : Fintype G.edgeSet := Fintype.ofFinite _\n  exact ∑ e : G.edgeSet, if v ∈ e.val then (weight e).getD 0 else 0\n\ndef Playable123.separatesNeighbors {n : ℕ} {F : Type u} [Field F]\n    (G : SimpleGraph (Fin n)) (weight : G.edgeSet → Option F) : Prop :=\n  ∀ u v, G.Adj u v →\n    Playable123.incidentSum G weight u ≠ Playable123.incidentSum G weight v\n\n/-- The reply accepts the offered value on the chosen subset and spends the other offers. -/\nnoncomputable def Playable123.reply {E : Type v} {F : Type u} (p : Playable123.Position E F)\n    (marked accepted : Set E) (a : F) : Playable123.Position E F := by\n  classical\n  exact\n    { weight := fun e => if e ∈ accepted then some a else p.weight e\n      offersLeft := fun e => if e ∈ marked \\ accepted then p.offersLeft e - 1 else p.offersLeft e\n      available := p.available \\ {a} }\n\n/-- Lister chooses the marked edges and value before Painter chooses the accepted subset.\nEach legal round from a safe position reduces the total budget over unweighted edges. -/\ndef Playable123.winningWithin {n : ℕ} {F : Type u} [Field F]\n    (G : SimpleGraph (Fin n)) : ℕ → Playable123.Position G.edgeSet F → Prop\n  | 0, p =>\n      Playable123.safe p ∧ Playable123.complete p ∧ Playable123.separatesNeighbors G p.weight\n  | rounds + 1, p =>\n      Playable123.safe p ∧\n        ((Playable123.complete p ∧ Playable123.separatesNeighbors G p.weight) ∨\n          (¬ Playable123.complete p ∧\n            ∀ marked : Set G.edgeSet, marked.Nonempty →\n              marked ⊆ {e | p.weight e = none} →\n              ∀ a ∈ p.available,\n                ∃ accepted : Set G.edgeSet, accepted ⊆ marked ∧\n                  Playable123.winningWithin G rounds (Playable123.reply p marked accepted a)))\n\n/-- Conjecture 25, with the initial total offer budget as the round bound. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), Playable123.noIsolatedEdges G →\n    ∀ (F : Type u) [Field F] (A : Set F), A.Infinite →\n      Playable123.winningWithin G (3 * Nat.card G.edgeSet)\n        { weight := fun _ => none, offersLeft := fun _ => 3, available := A }\n",
+    "state": "preparing",
+    "target_digest": "52a35a3782d0c57035fa65271b759e62a4bdfac7c818bdca2d7dac5c605f35fa"
+  },
+  "target_id": "proposition"
+}
