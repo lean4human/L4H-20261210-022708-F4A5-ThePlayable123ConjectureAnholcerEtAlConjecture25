@@ -121,6 +121,7 @@ fn main() {
         (".chrono-harness/check-template-host.sh", include_bytes!("../check-template-host.sh").as_slice()),
         (".chrono-harness/ci/bootstrap.sh", include_bytes!("../ci/bootstrap.sh").as_slice()),
         (".chrono-harness/install-tools.sh", include_bytes!("../install-tools.sh").as_slice()),
+        (".chrono-harness/installer/fetch.sh", include_bytes!("../installer/fetch.sh").as_slice()),
         (".chrono-harness/setup.sh", include_bytes!("../setup.sh").as_slice()),
         (".chrono-harness/verification/check-copier.py", include_bytes!("check-copier.py").as_slice()),
         (".chrono-harness/verification/template_setup.rs", include_bytes!("template_setup.rs").as_slice()),
@@ -130,6 +131,7 @@ fn main() {
         (".github/workflows/dependabot-auto-merge.yml", include_bytes!("../../.github/workflows/dependabot-auto-merge.yml").as_slice()),
         (".github/workflows/stable-dependencies.yml", include_bytes!("../../.github/workflows/stable-dependencies.yml").as_slice()),
         ("tools/ci/harness_release.py", include_bytes!("../../tools/ci/harness_release.py").as_slice()),
+        ("tools/ci/tool_releases.py", include_bytes!("../../tools/ci/tool_releases.py").as_slice()),
         ("tools/tests/test_stable_dependencies.py", include_bytes!("../../tools/tests/test_stable_dependencies.py").as_slice()),
     ];
     let mut observation = std::process::Command::new("python3");
@@ -187,6 +189,7 @@ fn main() {
         ("tools/ci/testing.py", include_bytes!("../../tools/ci/testing.py").as_slice()),
         ("tools/tests/test_harness.py", include_bytes!("../../tools/tests/test_harness.py").as_slice()),
         ("tools/tests/test_verification.py", include_bytes!("../../tools/tests/test_verification.py").as_slice()),
+        ("tools/tests/test_ci_viz_slow.py", include_bytes!("../../tools/tests/test_ci_viz_slow.py").as_slice()),
     ] {
         assert_eq!(std::fs::read(path).expect(path).as_slice(), compiled, "{path} changed since compilation");
     }
