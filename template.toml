@@ -4,7 +4,7 @@
 [template]
 name = "trureturing-books-template"
 repo = "the-omega-institute/trureturing-books-template"
-version = "2.0.0"
+version = "2.0.9"
 # 模板发布 tag 的格式（`v<version>`）。
 tag_prefix = "v"
 
@@ -41,6 +41,8 @@ paths = [
   ".chrono-harness/USAGE.md",
   ".chrono-harness/check-template-host.sh",
   ".chrono-harness/install-tools.sh",
+  ".chrono-harness/installer/fetch.sh",
+  ".chrono-harness/installer/request.json",
   ".chrono-harness/pr-policy.json",
   ".chrono-harness/rules.json",
   ".chrono-harness/setup.sh",

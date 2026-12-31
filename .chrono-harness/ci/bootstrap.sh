@@ -11,20 +11,15 @@ if ! command -v mise >/dev/null 2>&1; then
         download=$(mktemp "$manager_dir/.mise.XXXXXXXX")
         trap 'rm -f "$download"' 0
         curl --fail --silent --show-error --location \
-            https://github.com/jdx/mise/releases/download/v2026.11.12/mise-v2026.11.12-linux-x64 \
+            https://github.com/jdx/mise/releases/download/v2026.12.13/mise-v2026.12.13-linux-x64 \
             --output "$download"
         printf '%s  %s\n' \
-            9c12c24f5eac6b6357e5265e2629166cc3005459037f5d747680a99e375ff2ab "$download" | sha256sum -c -
+            5f60bd854e7d8c8d48554dd4e15e10d62225755413b1e8fd3a08eebff482acdf "$download" | sha256sum -c -
         chmod 700 "$download"
         mv -f "$download" "$manager_dir/mise"
     )
     export PATH="$manager_dir:$PATH"
     printf '%s\n' "$manager_dir" >> "${GITHUB_PATH:?missing Actions path file}"
-fi
-
-if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
-    mise trust
-    mise install
 fi
 
 bin=.chrono-harness/bin
@@ -36,7 +31,26 @@ case "$(uname -s)-$(uname -m)" in
     *) echo 'Unsupported installation platform.' >&2; exit 1 ;;
 esac
 config=$(jq -er --arg platform "$platform" '.platforms[$platform]' .chrono-harness/config.json)
-programs=$(jq -er '.tools[].program | select(startswith(".chrono-harness/bin/"))' "$config")
+profile=$(jq -er '.standalone_profile' .chrono-harness/ci/github.json)
+programs=$(jq -ers '[.[0].tools[].program, (.[1].policy.tools // {} | .[])] | unique[] | select(startswith(".chrono-harness/bin/"))' "$config" "$profile")
+# Use the host's actual executable bindings. Verus also needs its pinned Rust sysroot.
+hosted=false
+if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
+    hosted=true
+    while IFS= read -r program; do
+        name=${program#"$bin"/}
+        case "$name" in
+            */*|""|.|..) echo "Invalid registered tool path: $program" >&2; exit 1 ;;
+            mise) continue ;; # The checked manager is already available above.
+            verus) set -- "$@" rust http:verus ;;
+            *) set -- "$@" "http:$name" ;;
+        esac
+    done <<EOF
+$programs
+EOF
+    mise trust
+    if [ "$#" -gt 0 ]; then mise install "$@"; fi
+fi
 while IFS= read -r program; do
     case "${program#"$bin"/}" in */*|""|.|..) echo "Invalid tool path: $program" >&2; exit 1 ;; esac
     name=${program##*/}
@@ -60,5 +74,9 @@ done <<EOF
 $programs
 EOF
 if [ -n "${GITHUB_PATH:-}" ]; then
-    mise bin-paths >> "$GITHUB_PATH"
+    if "$hosted"; then
+        printf '%s\n' "$PWD/$bin" >> "$GITHUB_PATH"
+    else
+        mise bin-paths >> "$GITHUB_PATH"
+    fi
 fi
