@@ -92,18 +92,18 @@ private theorem noWinning (rounds : ℕ)
       rw [sameValue, offeredVal] at valueBound
       exact Nat.lt_irrefl _ valueBound
 
-theorem wishpool_disproof : ¬ wishpool_target_prop.{u} := by
+theorem wishpool_disproof.{u_1} : ¬ wishpool_target_prop.{u_1} := by
   intro claimed
-  let : Infinite CounterexampleField.{u} :=
-    Infinite.of_injective (algebraMap (Polynomial (ZMod 3)) CounterexampleField.{u})
+  let : Infinite CounterexampleField.{u_1} :=
+    Infinite.of_injective (algebraMap (Polynomial (ZMod 3)) CounterexampleField.{u_1})
       (ULift.up_injective.comp (RatFunc.algebraMap_injective _))
   have noIsolated : Playable123.noIsolatedEdges CounterexampleGraph := by
     simp only [Playable123.noIsolatedEdges, CounterexampleGraph, SimpleGraph.top_adj]
     decide
-  let initial : Playable123.Position CounterexampleGraph.edgeSet CounterexampleField.{u} :=
+  let initial : Playable123.Position CounterexampleGraph.edgeSet CounterexampleField.{u_1} :=
     { weight := fun _ => none, offersLeft := fun _ => 3, available := Set.univ }
   apply noWinning _ initial 3 le_rfl (fun _ _ => rfl) ?_ ?_
-    (claimed 4 CounterexampleGraph noIsolated CounterexampleField.{u} Set.univ Set.infinite_univ)
+    (claimed 4 CounterexampleGraph noIsolated CounterexampleField.{u_1} Set.univ Set.infinite_univ)
   · intro e
     exact ⟨0, map_zero _⟩
   · intro b _
